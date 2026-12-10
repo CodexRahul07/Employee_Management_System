@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Management System | Java & MySQL Project</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body { background: #f1f5f9; color: #0f172a; line-height: 1.6; }
+.hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; padding: 4rem 1.5rem; text-align: center; }
+.hero h1 { font-size: 2.4rem; margin-bottom: 0.7rem; }
+.hero p { max-width: 700px; margin: 0 auto 1.8rem; color: #cbd5e1; font-size: 1.05rem; }
+.btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn { padding: 0.75rem 1.5rem; border-radius: 6px; text-decoration: none; font-weight: 600; transition: 0.3s; }
+.btn-blue { background: #2563eb; color: #fff; border: 2px solid #2563eb; }
+.btn-blue:hover { background: #1d4ed8; }
+.btn-white { border: 2px solid #fff; color: #fff; }
+.btn-white:hover { background: #fff; color: #0f172a; }
+
+.wrap { max-width: 1020px; margin: -2rem auto 3rem; padding: 0 1rem; }
+.card-box { background: #fff; border-radius: 12px; box-shadow: 0 10px 25px rgba(15,23,42,0.1); border: 1px solid #e2e8f0; overflow: hidden; }
+
+input[type="radio"] { display: none; }
+.tabs { display: flex; background: #f8fafc; border-bottom: 2px solid #e2e8f0; overflow-x: auto; }
+.tabs label { padding: 1rem 1.4rem; font-weight: 600; font-size: 0.95rem; color: #475569; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: 0.2s; }
+.tabs label:hover { color: #2563eb; background: #eff6ff; }
+
+#t1:checked ~ .tabs label[for="t1"],
+#t2:checked ~ .tabs label[for="t2"],
+#t3:checked ~ .tabs label[for="t3"],
+#t4:checked ~ .tabs label[for="t4"],
+#t5:checked ~ .tabs label[for="t5"] { color: #2563eb; background: #fff; border-bottom: 3px solid #2563eb; }
+
+.panel { display: none; padding: 2rem; }
+#t1:checked ~ .panels #p1,
+#t2:checked ~ .panels #p2,
+#t3:checked ~ .panels #p3,
+#t4:checked ~ .panels #p4,
+#t5:checked ~ .panels #p5 { display: block; }
+
+h2 { font-size: 1.45rem; margin-bottom: 0.4rem; }
+.sub { color: #64748b; margin-bottom: 1.5rem; font-size: 0.95rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+.item { background: #f8fafc; border: 1px solid #e2e8f0; border-top: 4px solid #2563eb; border-radius: 8px; padding: 1.3rem; }
+.item h3 { font-size: 1.08rem; margin-bottom: 0.4rem; }
+.item p { font-size: 0.92rem; color: #475569; }
+.tag { display: inline-block; background: #dbeafe; color: #1e40af; font-family: monospace; font-size: 0.8rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 4px; margin-bottom: 0.5rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
+.chip { background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; padding: 0.4rem 0.9rem; border-radius: 20px; font-weight: 600; font-size: 0.85rem; }
+pre { background: #0f172a; color: #e2e8f0; padding: 1.2rem; border-radius: 8px; overflow-x: auto; font-family: Consolas, monospace; font-size: 0.85rem; }
+.img-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; }
+.img-box img { width: 100%; height: 160px; object-fit: cover; display: block; border-bottom: 3px solid #2563eb; }
+.img-box div { padding: 1rem; }
+footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 1.5rem; font-size: 0.9rem; }
+footer a { color: #60a5fa; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>Employee Management System</h1>
+    <p>A modular enterprise desktop application built using Java (Swing &amp; AWT) and MySQL via JDBC to automate employee record management with full CRUD operations.</p>
+    <div class="btns">
+        <a href="https://github.com" target="_blank" class="btn btn-blue">View Source Code on GitHub</a>
+        <a href="#workspace" class="btn btn-white">Explore Project</a>
+    </div>
+</div>
+
+<div class="wrap" id="workspace">
+    <div class="card-box">
+        <input type="radio" name="nav" id="t1" checked>
+        <input type="radio" name="nav" id="t2">
+        <input type="radio" name="nav" id="t3">
+        <input type="radio" name="nav" id="t4">
+        <input type="radio" name="nav" id="t5">
+
+        <div class="tabs">
+            <label for="t1">1. Overview &amp; Stack</label>
+            <label for="t2">2. System Modules</label>
+            <label for="t3">3. Architecture Flow</label>
+            <label for="t4">4. Database Schema</label>
+            <label for="t5">5. Interface Preview</label>
+        </div>
+
+        <div class="panels">
+            <div class="panel" id="p1">
+                <h2>Project Overview &amp; Technology Stack</h2>
+                <p class="sub">Core technologies and key capabilities powering this desktop application.</p>
+                <div class="chips">
+                    <span class="chip">Java (JDK 8+)</span>
+                    <span class="chip">Java Swing &amp; AWT</span>
+                    <span class="chip">MySQL Database</span>
+                    <span class="chip">JDBC Connectivity</span>
+                    <span class="chip">rs2xml.jar</span>
+                    <span class="chip">JCalendar</span>
+                    <span class="chip">Apache NetBeans</span>
+                </div>
+                <div class="grid">
+                    <div class="item"><h3>Complete CRUD Operations</h3><p>Seamless Creation, Retrieval, Modification, and Deletion of employee records in real time.</p></div>
+                    <div class="item"><h3>Database Authentication</h3><p>Secures administrative access by validating login credentials directly against MySQL.</p></div>
+                    <div class="item"><h3>Tabular Reporting &amp; Print</h3><p>Maps SQL ResultSets into structured JTables with instant Employee ID search and print support.</p></div>
+                </div>
+            </div>
+
+            <div class="panel" id="p2">
+                <h2>Core Functional Modules</h2>
+                <p class="sub">Modular Java classes handling distinct operations across the application.</p>
+                <div class="grid">
+                    <div class="item"><span class="tag">Splash &amp; Login.java</span><h3>Auth &amp; Initialization</h3><p>Interactive welcome screen followed by database-verified admin login.</p></div>
+                    <div class="item"><span class="tag">Home.java</span><h3>Centralized Dashboard</h3><p>Navigation hub providing one-click access to all employee management modules.</p></div>
+                    <div class="item"><span class="tag">AddEmployee.java</span><h3>Employee Onboarding</h3><p>Registers new personnel with auto-generated IDs and JCalendar DOB selection.</p></div>
+                    <div class="item"><span class="tag">ViewEmployee.java</span><h3>View &amp; Print Records</h3><p>Displays employee table via rs2xml with ID filtering and direct document printing.</p></div>
+                    <div class="item"><span class="tag">UpdateEmployee.java</span><h3>Record Modification</h3><p>Fetches existing records by ID to update salary, role, address, and contact info.</p></div>
+                    <div class="item"><span class="tag">RemoveEmployee.java</span><h3>Record Deletion</h3><p>Previews employee details for verification prior to permanent database deletion.</p></div>
+                </div>
+            </div>
+
+            <div class="panel" id="p3">
+                <h2>System Architecture &amp; Data Flow</h2>
+                <p class="sub">Three-tier execution pipeline connecting user interface events to persistent storage.</p>
+                <div class="grid">
+                    <div class="item"><span class="tag">LAYER 01</span><h3>Presentation (Swing/AWT)</h3><p>Handles user interactions, event listeners, form fields, and desktop frame rendering.</p></div>
+                    <div class="item"><span class="tag">LAYER 02</span><h3>JDBC Pipeline (Conn.java)</h3><p>Registers MySQL Type-4 driver and manages Connection and Statement execution.</p></div>
+                    <div class="item"><span class="tag">LAYER 03</span><h3>Storage (MySQL DB)</h3><p>Persists login and employee master tables with Primary Key constraints on empId.</p></div>
+                </div>
+            </div>
+
+            <div class="panel" id="p4">
+                <h2>MySQL Database Configuration</h2>
+                <p class="sub">Execute this SQL script in MySQL Workbench before launching the application.</p>
+                <pre>CREATE DATABASE IF NOT EXISTS employeemanagementsy;
+USE employeemanagementsy;
+
+CREATE TABLE login (
+    username VARCHAR(20) NOT NULL,
+    password VARCHAR(20) NOT NULL
+);
+
+INSERT INTO login VALUES ('Rahul', 'Rahul@123');
+
+CREATE TABLE employee (
+    name VARCHAR(40), fname VARCHAR(40), dob VARCHAR(40),
+    salary VARCHAR(40), address VARCHAR(100), phone VARCHAR(20),
+    email VARCHAR(40), education VARCHAR(40), designation VARCHAR(40),
+    aadhar VARCHAR(25), empId VARCHAR(20) PRIMARY KEY
+);</pre>
+            </div>
+
+            <div class="panel" id="p5">
+                <h2>Application Interface Assets</h2>
+                <p class="sub">Visual screens and UI backgrounds integrated across the application modules.</p>
+                <div class="grid">
+                    <div class="img-box"><img src="icons/front.jpg" alt="Splash"><div><h3>Splash &amp; Welcome</h3><p>Initial entry window with start trigger.</p></div></div>
+                    <div class="img-box"><img src="icons/home.jpg" alt="Dashboard"><div><h3>Main Dashboard</h3><p>Central control hub for CRUD actions.</p></div></div>
+                    <div class="img-box"><img src="icons/add_employee.jpg" alt="Add"><div><h3>Employee Onboarding</h3><p>Registration form with ID generator.</p></div></div>
+                </div>
