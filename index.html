@@ -16,28 +16,15 @@ body { background: #f1f5f9; color: #0f172a; line-height: 1.6; }
 .btn-blue:hover { background: #1d4ed8; }
 .btn-white { border: 2px solid #fff; color: #fff; }
 .btn-white:hover { background: #fff; color: #0f172a; }
-
 .wrap { max-width: 1020px; margin: -2rem auto 3rem; padding: 0 1rem; }
 .card-box { background: #fff; border-radius: 12px; box-shadow: 0 10px 25px rgba(15,23,42,0.1); border: 1px solid #e2e8f0; overflow: hidden; }
-
 input[type="radio"] { display: none; }
 .tabs { display: flex; background: #f8fafc; border-bottom: 2px solid #e2e8f0; overflow-x: auto; }
 .tabs label { padding: 1rem 1.4rem; font-weight: 600; font-size: 0.95rem; color: #475569; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: 0.2s; }
 .tabs label:hover { color: #2563eb; background: #eff6ff; }
-
-#t1:checked ~ .tabs label[for="t1"],
-#t2:checked ~ .tabs label[for="t2"],
-#t3:checked ~ .tabs label[for="t3"],
-#t4:checked ~ .tabs label[for="t4"],
-#t5:checked ~ .tabs label[for="t5"] { color: #2563eb; background: #fff; border-bottom: 3px solid #2563eb; }
-
+#t1:checked ~ .tabs label[for="t1"], #t2:checked ~ .tabs label[for="t2"], #t3:checked ~ .tabs label[for="t3"], #t4:checked ~ .tabs label[for="t4"], #t5:checked ~ .tabs label[for="t5"] { color: #2563eb; background: #fff; border-bottom: 3px solid #2563eb; }
 .panel { display: none; padding: 2rem; }
-#t1:checked ~ .panels #p1,
-#t2:checked ~ .panels #p2,
-#t3:checked ~ .panels #p3,
-#t4:checked ~ .panels #p4,
-#t5:checked ~ .panels #p5 { display: block; }
-
+#t1:checked ~ .panels #p1, #t2:checked ~ .panels #p2, #t3:checked ~ .panels #p3, #t4:checked ~ .panels #p4, #t5:checked ~ .panels #p5 { display: block; }
 h2 { font-size: 1.45rem; margin-bottom: 0.4rem; }
 .sub { color: #64748b; margin-bottom: 1.5rem; font-size: 0.95rem; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
@@ -51,6 +38,8 @@ pre { background: #0f172a; color: #e2e8f0; padding: 1.2rem; border-radius: 8px; 
 .img-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; }
 .img-box img { width: 100%; height: 160px; object-fit: cover; display: block; border-bottom: 3px solid #2563eb; }
 .img-box div { padding: 1rem; }
+.img-box h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+.img-box p { font-size: 0.88rem; color: #475569; }
 footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 1.5rem; font-size: 0.9rem; }
 footer a { color: #60a5fa; text-decoration: none; }
 </style>
@@ -147,10 +136,27 @@ CREATE TABLE employee (
             </div>
 
             <div class="panel" id="p5">
-                <h2>Application Interface Assets</h2>
-                <p class="sub">Visual screens and UI backgrounds integrated across the application modules.</p>
+                <h2>Application Interface Assets (All 9 Files)</h2>
+                <p class="sub">Complete visual screens and UI assets integrated across the application modules.</p>
                 <div class="grid">
-                    <div class="img-box"><img src="icons/front.jpg" alt="Splash"><div><h3>Splash &amp; Welcome</h3><p>Initial entry window with start trigger.</p></div></div>
-                    <div class="img-box"><img src="icons/home.jpg" alt="Dashboard"><div><h3>Main Dashboard</h3><p>Central control hub for CRUD actions.</p></div></div>
-                    <div class="img-box"><img src="icons/add_employee.jpg" alt="Add"><div><h3>Employee Onboarding</h3><p>Registration form with ID generator.</p></div></div>
+                    <div class="img-box"><img src="icons/front.jpg" alt="Splash"><div><h3>1. Splash &amp; Welcome</h3><p>Initial entry window with start trigger.</p></div></div>
+                    <div class="img-box"><img src="icons/second.jpg" alt="Login"><div><h3>2. Admin Login</h3><p>Secure authentication interface.</p></div></div>
+                    <div class="img-box"><img src="icons/home.jpg" alt="Dashboard"><div><h3>3. Main Dashboard</h3><p>Central control hub for CRUD actions.</p></div></div>
+                    <div class="img-box"><img src="icons/add_employee.jpg" alt="Add"><div><h3>4. Employee Onboarding</h3><p>Registration form with ID generator.</p></div></div>
+                    <div class="img-box"><img src="icons/view.jpg" alt="View"><div><h3>5. View Records</h3><p>Tabular employee directory via rs2xml.</p></div></div>
+                    <div class="img-box"><img src="icons/details.jpg" alt="Update"><div><h3>6. Update Details</h3><p>Modify existing employee attributes.</p></div></div>
+                    <div class="img-box"><img src="icons/print.jpg" alt="Print"><div><h3>7. Print Reports</h3><p>Direct document printing interface.</p></div></div>
+                    <div class="img-box"><img src="icons/remove.jpg" alt="Remove"><div><h3>8. Remove Employee</h3><p>Verified record deletion workflow.</p></div></div>
+                    <div class="img-box"><img src="icons/delete.png" alt="Delete"><div><h3>9. Delete Action</h3><p>Permanent database removal asset.</p></div></div>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    Developed by <strong>Rahul</strong> | <a href="https://github.com" target="_blank">GitHub (@CodexRahul07)</a>
+</footer>
+
+</body>
+</html>    
